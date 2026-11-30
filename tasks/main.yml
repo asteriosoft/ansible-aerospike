@@ -58,6 +58,18 @@
   notify:
     - restart aerospike
 
+# a pending restart is lost if a later task fails, and a rerun with an
+# unchanged config would not notify again, so the state is enforced explicitly
+- name: Flush handlers
+  meta: flush_handlers
+
+- name: Ensure aerospike is started and enabled
+  systemd:
+    name: aerospike
+    state: started
+    enabled: yes
+  ignore_errors: '{{ ansible_check_mode }}'
+
 - name: Install aerospike prometheus exporter
   import_tasks:
     file: exporter.yml
