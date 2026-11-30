@@ -51,4 +51,6 @@ aerospike_tune_os: true
 
 aerospike_exporter_install: false
 aerospike_exporter_arch: "x86_64"
+# package version as in the release asset name: <version>[-<build>], e.g. "1.37.0-1";
+# the release tag is v<version> without the build suffix
 aerospike_exporter_version: "1.13.0"

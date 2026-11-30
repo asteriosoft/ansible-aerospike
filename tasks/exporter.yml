@@ -1,6 +1,6 @@
 - name: Getting aerospike-prometheus-exporter package
   get_url:
-    url: "https://github.com/aerospike/aerospike-prometheus-exporter/releases/download/v{{ aerospike_exporter_version }}/aerospike-prometheus-exporter_{{ aerospike_exporter_version }}_{{ aerospike_exporter_package_suffix }}"
+    url: "https://github.com/aerospike/aerospike-prometheus-exporter/releases/download/v{{ aerospike_exporter_version.split('-') | first }}/aerospike-prometheus-exporter_{{ aerospike_exporter_version }}_{{ aerospike_exporter_package_suffix }}"
     dest: "/tmp/aerospike-prometheus-exporter-{{ aerospike_exporter_version }}-{{ aerospike_exporter_package_suffix }}"
     mode: 0444
 
